@@ -143,3 +143,34 @@ if (clock) {
     // An unknown time zone just leaves the clock hidden.
   }
 }
+
+// --- Scrollable tables: reachable by keyboard -------------------------------
+// A table wider than its column scrolls sideways. Each Markdown table gets a wrapper
+// that scrolls, so the table keeps its own semantics; while a wrapper overflows it is
+// a named focus stop, so keyboard users can scroll it with the arrow keys.
+
+for (const table of Array.from(document.querySelectorAll<HTMLTableElement>('.prose table'))) {
+  const wrap = document.createElement('div');
+  wrap.className = 'table-scroll';
+  table.replaceWith(wrap);
+  wrap.append(table);
+}
+
+const regions = Array.from(document.querySelectorAll<HTMLElement>('.table-scroll, .compare-table-wrap'));
+const markScrollable = () => {
+  for (const el of regions) {
+    if (el.scrollWidth > el.clientWidth + 1) {
+      el.tabIndex = 0;
+      el.setAttribute('role', 'region');
+      el.setAttribute('aria-label', 'Table, scrolls sideways');
+    } else {
+      el.removeAttribute('tabindex');
+      el.removeAttribute('role');
+      el.removeAttribute('aria-label');
+    }
+  }
+};
+if (regions.length) {
+  markScrollable();
+  addEventListener('resize', markScrollable, { passive: true });
+}
