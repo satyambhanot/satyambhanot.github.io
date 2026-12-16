@@ -39,6 +39,12 @@
   overflow-wrap: break-word;
 }
 
+.case-flag {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
 .lede {
   max-width: 44ch;
   color: var(--color-ink-2);

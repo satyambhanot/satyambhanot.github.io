@@ -118,7 +118,7 @@
 
 .ledger {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--gap-columns);
   margin: 0;
   padding-top: var(--space-lg);
@@ -175,10 +175,13 @@
   font-size: var(--text-section);
 }
 
+.work .section-head > .filters {
+  grid-column: 1 / -1;
+}
+
 .filters {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
   gap: var(--space-2xs);
 }
 
@@ -803,9 +806,6 @@ a.stat:hover .stat-label {
     grid-column: 1 / -1;
   }
 
-  .filters {
-    justify-content: flex-start;
-  }
 }
 
 @media (max-width: 40rem) {

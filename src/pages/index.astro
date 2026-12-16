@@ -51,7 +51,7 @@ const dates = (start?: string, end?: string) => (end ? (start ? `${start} to ${e
       <dl class="ledger" data-hero style="--d: 480ms">
         <div>
           <dt>{profile.role}</dt>
-          <dd>{profile.name}, {profile.location}</dd>
+          <dd>{profile.location}</dd>
         </div>
         <div>
           <dt>Studying now</dt>
@@ -60,10 +60,6 @@ const dates = (start?: string, end?: string) => (end ? (start ? `${start} to ${e
         <div>
           <dt>Open to</dt>
           <dd>{profile.openTo}</dd>
-        </div>
-        <div>
-          <dt>Contact</dt>
-          <dd><a class="text-link" href={`mailto:${profile.email}`}>{profile.email}</a></dd>
         </div>
       </dl>
     </div>
@@ -141,7 +137,7 @@ const dates = (start?: string, end?: string) => (end ? (start ? `${start} to ${e
           <li class="principle">
             <h3>{item.title}</h3>
             <p>{item.text}</p>
-            <a class="text-link" href={item.href}>See where it happened</a>
+            <a class="text-link" href={item.href} aria-label={`${item.title}: see where it happened`}>See where it happened</a>
           </li>
         ))}
       </ol>
