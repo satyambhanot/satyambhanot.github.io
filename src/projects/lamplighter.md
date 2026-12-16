@@ -46,6 +46,8 @@ Calgary residents report broken street lights through 311. A repair crew only ha
 
 ![Architecture: the dashboard and voice agent talk to a FastAPI service, the only database writer, which calls a pure-Python engine shared with the offline tuning layer.](../images/lamplighter/architecture.png)
 
+![The dispatch view: a worklist of 21 route stops beside a map of Calgary where the proposed visits are numbered and joined by arrows, with a legend for proposed, waiting, selected and removed lights and the crew depot.](../images/lamplighter/dashboard-live-map.png)
+
 ## My part
 
 I set up the repo and built the decision engine one phase at a time. That meant loading the 311 data, the replay simulation and oldest-first baseline, the scoring policy, weight tuning, the dispatcher note, and then the FastAPI and SQLite API. I also built the dispatch dashboard's route review and map. My teammates built the voice agent and the simulated pole sensors, and wrote most of the design document.
