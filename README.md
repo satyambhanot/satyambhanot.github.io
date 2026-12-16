@@ -6,20 +6,20 @@ My personal site: who I am, what I've built, and how to reach me.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/screenshot-dark.png">
-  <img alt="Home page of satyambhanot.com: my name in large type, a terminal card summarising what I'm studying and the roles I'm open to, and email, LinkedIn, and GitHub buttons." src=".github/screenshot-light.png">
+  <img alt="Home page of satyambhanot.com: my name set in large type with construction guides, one line on what I build, and email, LinkedIn, and GitHub links." src=".github/screenshot-light.png">
 </picture>
 
 ## What's on it
 
-- **Intro**: my name, one line on what I build, and a terminal card that types out what I'm
-  studying now, what I'm open to, and how to reach me. The first screen leads into the work.
+- **Intro**: my name set as a wordmark with guides at the typeface's metrics, one line on what I
+  build, and a ledger of what I'm studying now, what I'm open to, and how to reach me. The first screen leads into the work.
 - **Work**: one wide featured project with its headline result and my part, two larger panels,
   then a compact list of everything else. A filter narrows all three by type. Full case studies for
   [Lamplighter](https://satyambhanot.com/projects/lamplighter/) and
   [Where's Waldo?](https://satyambhanot.com/projects/wheres-waldo/)
-- **Numbers**: a few results that count up as you scroll, each linked to the project behind it
+- **Numbers**: a few results, each linked to the project behind it
 - **Approach**: habits that show up across the case studies, each linking to where it happened
-- **Experience and education**: a timeline that fills as you scroll, plus degrees and tools
+- **Experience and education**: a ruled timeline, plus degrees and tools
 - **Contact**: email with a copy button, plus links
 
 It works on phones, in light and dark mode, without JavaScript, and with reduced motion.
@@ -29,14 +29,14 @@ It works on phones, in light and dark mode, without JavaScript, and with reduced
 | | |
 | --- | --- |
 | Framework | [Astro](https://astro.build) 7, static output |
-| Styling | Plain CSS with design tokens; [Geist](https://vercel.com/font), Geist Mono, and [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif) |
+| Styling | Plain CSS with design tokens; [Geist](https://vercel.com/font) for text and [Hedvig Letters Serif](https://fonts.google.com/specimen/Hedvig+Letters+Serif) for headings |
 | Content | A TypeScript data file and Markdown, validated at build time |
 | Images | Astro's image pipeline: responsive WebP |
 | Hosting | GitHub Pages, deployed by GitHub Actions |
 
 There's no UI framework. The only client-side JavaScript is [`src/scripts/site.ts`](src/scripts/site.ts)
-(scroll reveals, number count-up, the cursor light, card glow, the project filter, the
-case-study comparison and contents highlight, the copy-email button, and the footer clock) and a few lines in the page head for the theme. All of it is an
+(the project filter, the nav highlight, the case-study comparison and contents highlight,
+the copy-email button, and the footer clock) and a few lines in the page head for the theme. All of it is an
 enhancement: with scripts off, every section is still on the page.
 
 ## Run it locally
@@ -61,13 +61,16 @@ src/
 │   ├── projects/[slug].astro   case-study pages
 │   └── 404.astro
 ├── components/           Layout (header + footer), ProjectCard (panels), ProjectRow (compact
-│                         list), ProjectArt, Comparison (interactive result), Icon
+│                         list), Comparison (interactive result), Icon
 ├── scripts/site.ts       all client-side behaviour
-├── styles.css            fonts, then imports the three files below
+├── styles.css            the design stamp and fonts, then imports everything below
+├── system/
+│   ├── tokens.css        every colour, size and font, in light and dark
+│   └── base.css          reset, focus, headings, container
 ├── styles/
-│   ├── base.css          colours, type, header, footer, buttons
-│   ├── home.css          hero, projects, numbers, approach, timeline, contact
-│   └── case.css          case-study pages and 404
+│   ├── base.css          header, footer, buttons, section heads
+│   ├── home.css          hero wordmark, projects, numbers, approach, timeline, contact
+│   └── case.css          case-study pages, the comparison, and the 404
 └── content.config.ts     the fields a project file can have
 public/                   favicon, social preview image, CNAME
 ```
@@ -115,15 +118,15 @@ figures. A case study can also carry a `comparison` block (a few options measure
 metrics), which becomes the interactive "key result" under the cover image. It either shows each
 option's change from a baseline (Lamplighter, from its `results/summary.csv`) or the headline score
 itself (Where's Waldo?, from its README), so only put numbers there that the project produced. The card
-artwork is drawn from `type` (Backend, Machine learning, Systems, Data, or
-Mobile) and the project's name, so a new project gets its own picture without an image. If a
+type (Backend, Machine learning, Systems, Data, or Mobile) becomes a filter button. Only the featured
+panel shows a picture, the project's `cover`; the others are set in type. If a
 field is missing or a link isn't a valid URL, the build stops and names the file.
 
 **Résumé.** Add `public/resume.pdf` and set `resume: '/resume.pdf'` in `src/site.ts`. Résumé
 buttons then appear in the header, the intro, and the contact section.
 
-**Colours.** Every colour is a token at the top of [`src/styles/base.css`](src/styles/base.css),
-for light and dark. `--accent` is the orange. If you change it, also update the favicon and the
+**Colours.** Every colour is a token in [`src/system/tokens.css`](src/system/tokens.css),
+for light and dark. `--color-accent` is the orange. If you change it, also update the favicon and the
 social preview image in `public/`.
 
 ## Deploying
@@ -142,15 +145,17 @@ people who stay something worth exploring.
 - **Evidence first, then depth.** The strongest project gets the most space, with its result and
   the qualifier beside it. Smaller projects get a line each, and the case studies carry the detail:
   title and links, who and what, the picture and key result, then the write-up.
-- **Contact in the first screen.** Email, LinkedIn, and GitHub sit next to my name, and the status
-  line and terminal card answer the availability question right away.
+- **Contact in the first screen.** Email, LinkedIn, and GitHub sit next to my name, and the ledger
+  under the name answers the role, study and availability questions right away.
 - **Depth only where it exists.** Case-study pages are only for projects with a real write-up.
   Smaller projects say everything on their card.
 - **Honest links and numbers.** Code links appear only where a public repo exists, and every
   figure on the home page comes from a project write-up.
-- **A palette of three.** White and warm grey, charcoal, and one orange. Orange is used as light
-  (glows, thin lines, small fills), not as large flat blocks. The terminal and contact card stay
-  charcoal in both themes.
+- **A proof-sheet palette.** Cool paper, blue-black ink, and one orange. Orange is a fill and a
+  thin guide line (the baseline under my name, the primary button), never text or a flood. The
+  name is set as a wordmark with guides drawn at Hedvig Letters Serif's measured metrics. The contact band is the one ink block.
+- **Still by design.** The page does not follow the cursor or count numbers up. Motion is one
+  entrance and the guides drawing once, and none of it runs under reduced motion.
 - **Accessible.** Text passes WCAG AA in both themes (display-size text passes the 3:1 large-text
   bar), orange is only used as text where it is dark enough on that theme, and the site is fully
   keyboard-navigable. Motion respects reduced-motion settings, and content stays visible if

@@ -36,10 +36,9 @@ const change = (option: (typeof data.options)[number]) => {
 };
 const current = change(selected);
 ---
-<section class="compare" data-compare data-reveal aria-labelledby="compare-title">
+<section class="compare" data-compare aria-labelledby="compare-title">
   <div class="compare-head">
     <div>
-      <p class="eyebrow">Key result</p>
       <h2 id="compare-title">{data.title}</h2>
     </div>
     <fieldset class="compare-switch" data-compare-switch hidden>
@@ -68,7 +67,7 @@ const current = change(selected);
             data-option={option.id}
             data-value={c.value}
             data-label={c.label}
-            style={`--w: ${(option.values[headline.id] / max) * 100}`}
+            style={`--w: ${((option.values[headline.id] / max) * 100).toFixed(2)}%`}
           >
             <span class="cmp-name">{option.label}</span>
             <span class="cmp-track"><span class="cmp-fill"></span></span>

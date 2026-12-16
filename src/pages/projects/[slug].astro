@@ -5,7 +5,6 @@
 import { Image } from 'astro:assets';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Layout from '../../components/Layout.astro';
-import Icon from '../../components/Icon.astro';
 import Comparison from '../../components/Comparison.astro';
 
 export async function getStaticPaths() {
@@ -36,28 +35,24 @@ const facts = [
 ].filter(([, value]) => value) as [string, string][];
 ---
 <Layout title={title} description={summary}>
-  <div class="wrap">
-    <a class="back-link" href="/#projects"><Icon name="back" />All projects</a>
+  <div class="container case">
+    <a class="back-link text-link" href="/#projects">All projects</a>
 
     <header class="case-hero">
-      <div class="case-meta-row" data-hero style="--d: 0ms">
-        <span class="chip">{type}</span>
-        {period && <span class="label">{period}</span>}
-        {highlight && <span class="chip chip--accent">{highlight}</span>}
-      </div>
+      <p class="case-kind" data-hero style="--d: 0ms">{type}{period && `, ${period}`}{highlight && `. ${highlight}`}</p>
       <h1 data-hero style="--d: 100ms">{title}</h1>
       <p class="lede" data-hero style="--d: 220ms">{summary}</p>
       {(repo || demo) && (
         <div class="actions" data-hero style="--d: 340ms">
-          {repo && <a class="btn btn--primary" href={repo}>View code <Icon name="external" class="nudge" /></a>}
-          {demo && <a class="btn" href={demo}>Live demo <Icon name="external" class="nudge" /></a>}
+          {repo && <a class="btn btn--primary" href={repo}>View code</a>}
+          {demo && <a class="btn" href={demo}>Live demo</a>}
         </div>
       )}
       {facts.length > 0 && (
         <dl class="case-facts" data-hero style="--d: 440ms">
           {facts.map(([term, value]) => (
             <div>
-              <dt class="label">{term}</dt>
+              <dt>{term}</dt>
               <dd>{value}</dd>
             </div>
           ))}
@@ -66,10 +61,8 @@ const facts = [
     </header>
 
     {cover && (
-      <figure class="case-cover" data-reveal>
-        <div class="frame">
-          <Image src={cover.src} alt={cover.alt} widths={[800, 1280, 1920, 2400]} sizes="(max-width: 1280px) 100vw, 1200px" loading="eager" />
-        </div>
+      <figure class="plate crop case-cover">
+        <Image src={cover.src} alt={cover.alt} widths={[800, 1280, 1920, 2400]} sizes="(max-width: 1280px) 100vw, 1200px" loading="eager" />
       </figure>
     )}
 
@@ -79,15 +72,15 @@ const facts = [
       <aside class="case-aside" aria-label="On this page">
         {contents.length > 1 && (
           <nav class="toc" aria-label="Contents">
-            <p class="label">On this page</p>
+            <p class="aside-label">On this page</p>
             <ol>
               {contents.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}
             </ol>
           </nav>
         )}
         <div class="aside-stack">
-          <p class="label">Built with</p>
-          <ul>{stack.map((item) => <li class="chip">{item}</li>)}</ul>
+          <p class="aside-label">Built with</p>
+          <ul class="lists-inline">{stack.map((item) => <li>{item}</li>)}</ul>
         </div>
       </aside>
       <div class="prose">
@@ -96,20 +89,20 @@ const facts = [
     </div>
 
     <section class="case-stack" aria-label="Built with">
-      <p class="label">Built with</p>
-      <ul>{stack.map((item) => <li class="chip">{item}</li>)}</ul>
+      <p class="aside-label">Built with</p>
+      <ul class="lists-inline">{stack.map((item) => <li>{item}</li>)}</ul>
     </section>
 
     <nav class="next" aria-label="More projects">
       {hasNext && (
-        <a class="next-link spot" href={`/projects/${next.id}/`} data-reveal>
-          <p class="label">Next case study</p>
-          <p class="next-title">{next.data.title}</p>
-          <span class="go">Read it <span class="arrow-circle"><Icon name="arrow" /></span></span>
+        <a class="next-link" href={`/projects/${next.id}/`}>
+          <span class="next-kicker">Next case study</span>
+          <span class="next-title">{next.data.title}</span>
+          <span class="text-link">Read it</span>
         </a>
       )}
       <div class="next-all">
-        <a class="btn" href="/#projects"><Icon name="back" />All projects</a>
+        <a class="btn" href="/#projects">All projects</a>
       </div>
     </nav>
   </div>
