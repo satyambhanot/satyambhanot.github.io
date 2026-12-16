@@ -5,5 +5,5 @@ order: 7
 type: Systems
 context: COMP 3430 Operating Systems
 stack: [C, Linux, File systems, Processes]
-takeaway: Parsing and error cases are where a simple tool becomes a reliable one.
+takeaway: Parsing and error handling are what made the simple tool reliable.
 ---

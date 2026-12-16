@@ -101,7 +101,7 @@ export const education = [
 export const experience = [
   {
     title: 'Tech Support Specialist',
-    org: 'Rogers Communications · Remote',
+    org: 'Rogers Communications, remote',
     start: 'May 2023',
     summary:
       'Handle 50+ incidents a week across hardware, software, and network problems: diagnose, fix or escalate, and document what worked.',
@@ -115,7 +115,7 @@ export const experience = [
   },
   {
     title: 'Peer Tutor',
-    org: "UofM Science Students' Association · Nimbus Learning",
+    org: "UofM Science Students' Association and Nimbus Learning",
     start: 'Sep 2023',
     end: 'Aug 2025',
     summary: 'One-on-one and group tutoring in computer science, mathematics, and statistics.',

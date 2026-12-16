@@ -68,19 +68,19 @@ Each study changes one thing and keeps the rest fixed. The scores here are lower
 
 | Variant | Precision | Recall | F1 |
 | --- | --- | --- | --- |
-| **Channels · RGB + HSV + Sobel (full pipeline)** | 0.975 | 0.207 | 0.342 |
-| Channels · RGB + HSV only | 0.000 | 0.000 | 0.000 |
-| Channels · RGB only | 1.000 | 0.037 | 0.071 |
-| Detection heads · 5 heads | 0.167 | 0.002 | 0.003 |
-| **Detection heads · 4 heads** | 0.758 | 0.121 | 0.209 |
-| Detection heads · 3 heads | 0.643 | 0.063 | 0.115 |
-| **Tile size · 256 × 256** | 1.000 | 0.038 | 0.073 |
-| Tile size · 128 × 128 | 0.000 | 0.000 | 0.000 |
-| **Colour · RGB** | 0.985 | 0.114 | 0.204 |
-| Colour · Grayscale | 0.978 | 0.077 | 0.143 |
-| Colour · Binary black and white | 0.000 | 0.000 | 0.000 |
-| **Backbone · Pretrained on ImageNet** | 0.409 | 0.016 | 0.030 |
-| Backbone · Random initialization | 0.000 | 0.000 | 0.000 |
+| **Channels: RGB + HSV + Sobel (full pipeline)** | 0.975 | 0.207 | 0.342 |
+| Channels: RGB + HSV only | 0.000 | 0.000 | 0.000 |
+| Channels: RGB only | 1.000 | 0.037 | 0.071 |
+| Detection heads: 5 heads | 0.167 | 0.002 | 0.003 |
+| **Detection heads: 4 heads** | 0.758 | 0.121 | 0.209 |
+| Detection heads: 3 heads | 0.643 | 0.063 | 0.115 |
+| **Tile size: 256 × 256** | 1.000 | 0.038 | 0.073 |
+| Tile size: 128 × 128 | 0.000 | 0.000 | 0.000 |
+| **Colour: RGB** | 0.985 | 0.114 | 0.204 |
+| Colour: Grayscale | 0.978 | 0.077 | 0.143 |
+| Colour: Binary black and white | 0.000 | 0.000 | 0.000 |
+| **Backbone: Pretrained on ImageNet** | 0.409 | 0.016 | 0.030 |
+| Backbone: Random initialization | 0.000 | 0.000 | 0.000 |
 
 The full preprocessing pipeline had the best F1 of the three channel setups, and four detection heads beat three and five. Full-colour input beat grayscale and black and white, 256 px tiles beat 128 px, and a pretrained backbone beat random initialization. Four of the 13 variants found no Waldos at all, so some of these gaps show what broke training as much as what helped.
 

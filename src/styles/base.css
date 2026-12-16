@@ -92,6 +92,12 @@ main {
   transition: text-decoration-color var(--dur-short) var(--ease-out);
 }
 
+a.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 .text-link:hover,
 .prose a:hover {
   text-decoration-color: var(--color-accent);
@@ -187,6 +193,10 @@ main {
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
   font-family: var(--font-display);
   font-size: var(--text-xl);
   letter-spacing: var(--tracking-display);

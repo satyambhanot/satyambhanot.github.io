@@ -39,9 +39,10 @@ const facts = [
     <a class="back-link text-link" href="/#projects">All projects</a>
 
     <header class="case-hero">
-      <p class="case-kind" data-hero style="--d: 0ms">{type}{period && `, ${period}`}{highlight && `. ${highlight}`}</p>
+      <p class="case-kind" data-hero style="--d: 0ms">{type}{period && `, ${period}`}</p>
       <h1 data-hero style="--d: 100ms">{title}</h1>
       <p class="lede" data-hero style="--d: 220ms">{summary}</p>
+      {highlight && <p class="case-flag" data-hero style="--d: 280ms">{highlight}</p>}
       {(repo || demo) && (
         <div class="actions" data-hero style="--d: 340ms">
           {repo && <a class="btn btn--primary" href={repo}>View code</a>}
