@@ -2,6 +2,7 @@
 // One page per project that has a written body in src/projects/.
 // Order of the page: title and links, who/what/my part, the picture and key result,
 // then the write-up with a contents list beside it. The full stack comes last.
+import { existsSync } from 'node:fs';
 import { Image } from 'astro:assets';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import Layout from '../../components/Layout.astro';
@@ -26,6 +27,8 @@ const { project, next } = Astro.props;
 const { title, summary, type, period, context, team, role, stack, cover, repo, demo, highlight, comparison } = project.data;
 const { Content, headings } = await render(project);
 const hasNext = next.id !== project.id;
+// A project's own share image lives in public/og/<slug>.png; without one, the site-wide card is used.
+const shareImage = existsSync(`public/og/${project.id}.png`) ? `/og/${project.id}.png` : undefined;
 const contents = headings.filter((heading) => heading.depth === 2);
 
 const facts = [
@@ -34,7 +37,7 @@ const facts = [
   ['My part', role],
 ].filter(([, value]) => value) as [string, string][];
 ---
-<Layout title={title} description={summary}>
+<Layout title={title} description={summary} image={shareImage}>
   <div class="container case">
     <a class="back-link text-link" href="/#projects">All projects</a>
 

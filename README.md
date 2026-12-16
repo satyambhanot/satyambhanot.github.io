@@ -59,6 +59,7 @@ src/
 ├── pages/
 │   ├── index.astro       the home page
 │   ├── projects/[slug].astro   case-study pages
+│   ├── sitemap.xml.ts  the sitemap, built from the project files
 │   └── 404.astro
 ├── components/           Layout (header + footer), ProjectCard (panels), ProjectRow (compact
 │                         list), Comparison (interactive result), Icon
@@ -72,7 +73,7 @@ src/
 │   ├── home.css          hero wordmark, projects, numbers, approach, timeline, contact
 │   └── case.css          case-study pages, the comparison, and the 404
 └── content.config.ts     the fields a project file can have
-public/                   social preview image, CNAME
+public/                   social preview images (og/), robots.txt, CNAME
 ```
 
 ## Updating content
@@ -108,6 +109,8 @@ repo: https://github.com/satyambhanot/my-project  # optional
 
 Optional write-up. If there's text here, the project gets its own page.
 ```
+
+A case-study page can have its own link-preview image at `public/og/<name>.png` (1200 x 630); without one it uses the site-wide card.
 
 Projects are shown in three tiers by `order`: the first is the wide featured panel, the next two
 are larger panels, and the rest go in the compact "More work" list. A project with only the header
