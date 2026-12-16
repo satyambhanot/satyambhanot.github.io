@@ -203,6 +203,15 @@
   box-shadow: var(--shadow-sheet);
 }
 
+.table-scroll {
+  overflow-x: auto;
+}
+
+.table-scroll > table {
+  display: table;
+  overflow: visible;
+}
+
 .prose table {
   display: block;
   width: 100%;

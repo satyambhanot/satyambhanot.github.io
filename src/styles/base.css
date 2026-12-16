@@ -402,3 +402,90 @@ a.text-link {
     font-size: var(--text-lg);
   }
 }
+
+/* ---- Print: the content without the chrome ------------------------------------ */
+
+@page {
+  margin: 16mm;
+}
+
+@media print {
+  .skip-link,
+  .site-header,
+  .back-link,
+  .case-aside,
+  .next,
+  .filters,
+  .compare-switch,
+  .site-footer .footer-links,
+  .site-footer [data-copy] {
+    display: none !important;
+  }
+
+  .case-stack {
+    display: block;
+  }
+
+  .container {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  .case-layout {
+    display: block;
+  }
+
+  .prose {
+    max-width: none;
+  }
+
+  [data-hero] {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  figure,
+  img,
+  table,
+  .case-facts {
+    break-inside: avoid;
+  }
+
+  .prose table,
+  .table-scroll,
+  .compare-table-wrap {
+    overflow: visible;
+  }
+
+  .case-hero .actions .btn::after {
+    position: static;
+    inset: auto;
+    border: 0;
+  }
+
+  .case-hero .actions .btn {
+    display: inline;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--color-ink);
+    text-decoration: underline;
+  }
+
+  .prose a[href^='http']::after,
+  .case-hero .actions a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+    overflow-wrap: anywhere;
+  }
+}

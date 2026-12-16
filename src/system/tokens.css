@@ -48,3 +48,21 @@
   --shadow-sheet: 0 0 0 1px var(--color-rule);
   --shadow-plate: 0 0 0 1px var(--color-rule);
 }
+
+/* Print: always the light palette on white paper, whatever theme the screen is in. */
+@media print {
+  :root, :root[data-theme="dark"] {
+    color-scheme: light;
+    --color-paper: oklch(99.6% 0.003 215); --color-paper-2: oklch(96% 0.004 215); --color-paper-3: oklch(92% 0.008 215); --color-paper-hi: oklch(99.6% 0.003 215);
+    --color-ink: oklch(16% 0.032 250); --color-ink-2: oklch(34% 0.022 245); --color-muted: oklch(42% 0.018 240);
+    --color-rule: oklch(78% 0.010 225);
+    --color-accent: oklch(68% 0.172 50); --color-accent-ink: oklch(16% 0.032 250); --color-focus: oklch(52% 0.15 48);
+    --color-dot: transparent;
+    --band-bg: var(--color-paper-2);
+    --band-fg: var(--color-ink);
+    --band-muted: var(--color-ink-2);
+    --band-rule: var(--color-rule);
+    --shadow-sheet: none;
+    --shadow-plate: none;
+  }
+}
