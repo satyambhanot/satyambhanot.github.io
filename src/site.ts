@@ -22,7 +22,7 @@ export const profile = {
   resume: '',
 };
 
-// The big numbers on the home page. Each one counts up when it scrolls into view.
+// The row of big numbers on the home page.
 // Only put numbers here that a project page or your résumé backs up.
 export const highlights = [
   {

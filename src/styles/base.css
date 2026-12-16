@@ -361,11 +361,6 @@ a.text-link {
   text-decoration-color: var(--color-accent);
 }
 
-.footer-note {
-  grid-column: 1 / -1;
-  color: var(--color-muted);
-}
-
 /* ---- Small screens ----------------------------------------------------------- */
 
 @media (max-width: 60rem) {

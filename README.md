@@ -72,7 +72,7 @@ src/
 │   ├── home.css          hero wordmark, projects, numbers, approach, timeline, contact
 │   └── case.css          case-study pages, the comparison, and the 404
 └── content.config.ts     the fields a project file can have
-public/                   favicon, social preview image, CNAME
+public/                   social preview image, CNAME
 ```
 
 ## Updating content
@@ -92,13 +92,13 @@ four habits in the Approach section.
 title: My project
 summary: One sentence on what it does.
 order: 3                  # position on the home page: 1 is featured, 2 and 3 are panels
-type: Backend             # picks the card's artwork and its filter button
+type: Backend             # becomes its filter button
 stack: [Python, FastAPI]
 period: Nov 2026          # optional
 context: Course or event  # optional
 team: Solo                # optional
 role: What I built        # optional
-highlight: "−25% errors"  # optional, a short result shown as a badge
+highlight: "−25% errors"  # optional, a short result shown on the card
 takeaway: One line on what it taught me.          # optional, shown as a margin note
 result:                   # optional, the headline result on the featured panel
   value: "−25%"
@@ -126,8 +126,7 @@ field is missing or a link isn't a valid URL, the build stops and names the file
 buttons then appear in the header, the intro, and the contact section.
 
 **Colours.** Every colour is a token in [`src/system/tokens.css`](src/system/tokens.css),
-for light and dark. `--color-accent` is the orange. If you change it, also update the favicon and the
-social preview image in `public/`.
+for light and dark. `--color-accent` is the orange. If you change it, also regenerate the social preview image in `public/`.
 
 ## Deploying
 

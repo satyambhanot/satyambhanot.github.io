@@ -13,7 +13,7 @@ const projects = defineCollection({
       // Position on the home page: 1 comes first and gets the big featured card.
       order: z.number(),
       // A short category shown on the card, like Backend, Data, or Machine learning. It also
-      // picks the card's artwork and the filter button it appears under.
+      // becomes the filter button the project appears under.
       type: z.string(),
       period: z.string().optional(),
       context: z.string().optional(),
@@ -22,7 +22,7 @@ const projects = defineCollection({
       stack: z.array(z.string()).min(1),
       // One line shown on the card for projects without their own page.
       takeaway: z.string().optional(),
-      // A short result shown as a badge on the card, like "−25.2% dark nights".
+      // A short result shown on the card, like "−25.2% dark nights".
       highlight: z.string().optional(),
       // The headline result for the featured project: a big value plus what it measures.
       // Keep any qualifier (like "in a held-out simulation") in the label.
