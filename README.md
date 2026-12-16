@@ -73,7 +73,7 @@ src/
 │   ├── home.css          hero wordmark, projects, numbers, approach, timeline, contact
 │   └── case.css          case-study pages, the comparison, and the 404
 └── content.config.ts     the fields a project file can have
-public/                   social preview images (og/), robots.txt, CNAME
+public/                   favicon set, social preview images (og/), robots.txt, CNAME
 ```
 
 ## Updating content
