@@ -1,7 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../components/Layout.astro';
-import Icon from '../components/Icon.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ProjectRow from '../components/ProjectRow.astro';
 import { profile, highlights, principles, education, experience, tools } from '../site';
@@ -13,189 +12,179 @@ const types = [...new Set(projects.map((project) => project.data.type))];
 const featured = projects[0];
 const panels = projects.slice(1, 3);
 const rest = projects.slice(3);
-const [firstName, lastName] = profile.name.split(' ');
 const dates = (start?: string, end?: string) => (end ? (start ? `${start} to ${end}` : end) : `${start} to now`);
-// The scrolling tool strip: every tool from site.ts, in order.
-const toolNames = tools.flatMap((group) => group.items.split(', '));
-const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <Layout>
-  <!-- Hero -->
-  <section class="hero wrap" aria-label="Introduction">
-    <div class="hero-grid">
-      <div>
-        <p class="status" data-hero style="--d: 0ms">
-          <span class="dot" aria-hidden="true"></span>
-          Open to {profile.openTo} · {profile.location}
-        </p>
-        <h1 class="hero-name">
-          <span class="line"><span style="--d: 150ms">{firstName}</span></span>
-          <span class="line"><span class="serif" style="--d: 320ms">{lastName}</span></span>
-        </h1>
-        <p class="hero-tagline" data-hero style="--d: 600ms">{profile.tagline}</p>
-        <p class="hero-intro" data-hero style="--d: 700ms">{profile.intro}</p>
-        <div class="actions" data-hero style="--d: 820ms">
-          <a class="btn btn--primary" href="#projects">Explore my work <Icon name="arrow" class="icon-down" /></a>
-          {profile.resume ? (
-            <a class="btn" href={profile.resume}><Icon name="file" />Résumé</a>
-          ) : (
-            <a class="btn" href={`mailto:${profile.email}`}><Icon name="mail" />Email me</a>
-          )}
-        </div>
-        <p class="hero-links" data-hero style="--d: 920ms">
-          {profile.resume && <a href={`mailto:${profile.email}`}>Email</a>}
-          <a href={profile.linkedin}>LinkedIn <Icon name="external" /></a>
-          <a href={profile.github}>GitHub <Icon name="external" /></a>
-        </p>
-      </div>
-
-      <div class="terminal" data-hero style="--d: 500ms" role="group" aria-label="At a glance">
-        <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/{profile.name.split(' ')[0].toLowerCase()}</span></div>
-        <div class="term-body">
-          <p class="term-cmd"><span class="prompt" aria-hidden="true">$</span><span class="typed" style="--n: 6; --t: 1s">whoami</span></p>
-          <p class="term-out" style="--t: 1.6s"><strong>{profile.name}</strong> · {profile.role}<br />{profile.location}</p>
-
-          <p class="term-cmd"><span class="prompt" aria-hidden="true">$</span><span class="typed" style="--n: 3; --t: 2.3s">now</span></p>
-          <p class="term-out" style="--t: 2.7s"><strong>{profile.now.title}</strong><br />{profile.now.detail}</p>
-
-          <p class="term-cmd"><span class="prompt" aria-hidden="true">$</span><span class="typed" style="--n: 7; --t: 3.3s">open-to</span></p>
-          <p class="term-out" style="--t: 3.8s"><strong>{profile.openTo}</strong></p>
-
-          <p class="term-cmd"><span class="prompt" aria-hidden="true">$</span><span class="typed" style="--n: 7; --t: 4.4s">contact</span></p>
-          <p class="term-out" style="--t: 4.9s"><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
-
-          <p class="term-cmd term-last" style="--t: 5.4s" aria-hidden="true"><span class="prompt">$</span><span class="caret"></span></p>
+  <!-- Hero: the name set as a wordmark under construction. The guides sit at Hedvig's measured metrics. -->
+  <section class="hero proof" aria-label="Introduction">
+    <div class="container hero-inner">
+      <div class="wordmark-stage" data-hero style="--d: 0ms">
+        <h1 class="wordmark">{profile.name}</h1>
+        <div class="guides" aria-hidden="true">
+          <span class="guide guide--asc"></span>
+          <span class="guide guide--cap"></span>
+          <span class="guide guide--x"></span>
+          <span class="guide guide--base"></span>
+          <span class="guide guide--desc"></span>
         </div>
       </div>
+
+      <div class="hero-foot">
+        <p class="hero-tagline" data-hero style="--d: 240ms">{profile.tagline}</p>
+        <div class="hero-actions" data-hero style="--d: 360ms">
+          <div class="actions">
+            <a class="btn btn--primary" href="#projects">Explore my work</a>
+            {profile.resume ? (
+              <a class="btn" href={profile.resume}>Résumé</a>
+            ) : (
+              <a class="btn" href={`mailto:${profile.email}`}>Email me</a>
+            )}
+          </div>
+          <p class="hero-links">
+            {profile.resume && <a class="text-link" href={`mailto:${profile.email}`}>Email</a>}
+            <a class="text-link" href={profile.linkedin}>LinkedIn</a>
+            <a class="text-link" href={profile.github}>GitHub</a>
+          </p>
+        </div>
+      </div>
+
+      <dl class="ledger" data-hero style="--d: 480ms">
+        <div>
+          <dt>{profile.role}</dt>
+          <dd>{profile.name}, {profile.location}</dd>
+        </div>
+        <div>
+          <dt>Studying now</dt>
+          <dd>{profile.now.title}, {profile.now.detail}</dd>
+        </div>
+        <div>
+          <dt>Open to</dt>
+          <dd>{profile.openTo}</dd>
+        </div>
+        <div>
+          <dt>Contact</dt>
+          <dd><a class="text-link" href={`mailto:${profile.email}`}>{profile.email}</a></dd>
+        </div>
+      </dl>
     </div>
   </section>
 
-  <!-- Projects: one featured, two panels, then a compact list -->
-  <section class="section wrap" id="projects" aria-labelledby="projects-title">
-    <div class="section-head" data-reveal>
-      <div>
-        <p class="eyebrow">01 · Work</p>
-        <h2 id="projects-title">Selected <em>work</em></h2>
-      </div>
-      <div class="filters" data-filters role="group" aria-label="Filter projects by type" hidden>
-        <button type="button" class="filter" data-filter="all" aria-pressed="true">All</button>
-        {types.map((type) => <button type="button" class="filter" data-filter={type} aria-pressed="false">{type}</button>)}
-      </div>
+  <!-- The intro, set as a statement -->
+  <section class="section statement" aria-label="What I build">
+    <div class="container grid">
+      <p class="statement-text">{profile.intro}</p>
     </div>
-    <p class="sr-only" role="status" data-filter-status></p>
+  </section>
 
-    <div class="panels" data-group>
-      <ProjectCard project={featured} index={0} layout="featured" />
-      {panels.map((project, i) => <ProjectCard project={project} index={i + 1} layout="half" />)}
-    </div>
-
-    {rest.length > 0 && (
-      <div class="more" data-group>
-        <div class="more-head" data-reveal>
-          <h3>More work</h3>
-          <a class="text-link" href={profile.github}>All code on GitHub <Icon name="external" /></a>
+  <!-- Projects: one featured, two panels, then an index -->
+  <section class="section work" id="projects" aria-labelledby="projects-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="projects-title">Selected work</h2>
+        <div class="filters" data-filters role="group" aria-label="Filter projects by type" hidden>
+          <button type="button" class="filter" data-filter="all" aria-pressed="true">All</button>
+          {types.map((type) => <button type="button" class="filter" data-filter={type} aria-pressed="false">{type}</button>)}
         </div>
-        <ol class="rows">
-          {rest.map((project, i) => <ProjectRow project={project} index={i + 3} />)}
-        </ol>
       </div>
-    )}
+      <p class="sr-only" role="status" data-filter-status></p>
+
+      <div class="panels" data-group>
+        <ProjectCard project={featured} layout="featured" />
+        {panels.map((project) => <ProjectCard project={project} layout="half" />)}
+      </div>
+
+      {rest.length > 0 && (
+        <div class="more" data-group>
+          <div class="more-head">
+            <h3>More work</h3>
+            <a class="text-link" href={profile.github}>All code on GitHub</a>
+          </div>
+          <ol class="rows">
+            {rest.map((project) => <ProjectRow project={project} />)}
+          </ol>
+        </div>
+      )}
+    </div>
   </section>
 
   <!-- Numbers -->
-  <section class="numbers wrap" aria-label="Highlights">
-    <div class="stats">
-      {highlights.map((item, i) => {
-        const Tag = item.href ? 'a' : 'div';
-        const decimals = item.decimals ?? 0;
-        const shown = item.value.toFixed(decimals);
-        return (
-          <Tag class="stat" href={item.href} data-reveal style={`--d: ${i * 90}ms`}>
-            <p class="stat-value">
-              <span aria-hidden="true">
-                {item.prefix && <span class="unit">{item.prefix}</span>}<span data-count={item.value} data-decimals={decimals}>{shown}</span>{item.suffix && <span class="unit">{item.suffix}</span>}
-              </span>
-              <span class="sr-only">{item.prefix}{shown}{item.suffix}</span>
-            </p>
-            <p class="stat-label">{item.label}</p>
-            <p class="stat-source">{item.source}</p>
-          </Tag>
-        );
-      })}
+  <section class="section numbers" aria-label="Highlights">
+    <div class="container">
+      <div class="stats">
+        {highlights.map((item) => {
+          const Tag = item.href ? 'a' : 'div';
+          const decimals = item.decimals ?? 0;
+          const shown = item.value.toFixed(decimals);
+          return (
+            <Tag class="stat" href={item.href}>
+              <p class="stat-value">
+                {item.prefix}{shown}{item.suffix}
+              </p>
+              <p class="stat-label">{item.label}</p>
+              <p class="stat-source">{item.source}</p>
+            </Tag>
+          );
+        })}
+      </div>
     </div>
   </section>
 
-  <!-- Tools, scrolling -->
-  <div class="marquee" role="group" aria-label="Tools I use">
-    <div class="marquee-track">
-      <ul class="marquee-group">{toolNames.map((name) => <li>{name}</li>)}</ul>
-      <ul class="marquee-group" aria-hidden="true">{toolNames.map((name) => <li>{name}</li>)}</ul>
-    </div>
-  </div>
-
   <!-- Approach -->
-  <section class="section wrap" id="approach" aria-labelledby="approach-title">
-    <div class="section-head" data-reveal>
-      <div>
-        <p class="eyebrow">02 · Approach</p>
-        <h2 id="approach-title">How I <em>work</em></h2>
+  <section class="section approach" id="approach" aria-labelledby="approach-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="approach-title">How I work</h2>
+        <p class="section-lede">Habits that show up across my projects, each linked to the case study where it happened.</p>
       </div>
-      <p class="section-lede">Habits that show up across my projects, each linked to the case study where it happened.</p>
-    </div>
-    <div class="principles">
-      {principles.map((item, i) => (
-        <a class="principle spot" href={item.href} data-reveal style={`--d: ${(i % 2) * 100}ms`}>
-          <span class="num" aria-hidden="true">{pad(i + 1)}</span>
-          <h3>{item.title}</h3>
-          <p>{item.text}</p>
-          <span class="go">See where it happened <span class="arrow-circle"><Icon name="arrow" /></span></span>
-        </a>
-      ))}
+      <ol class="principles">
+        {principles.map((item) => (
+          <li class="principle">
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+            <a class="text-link" href={item.href}>See where it happened</a>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
   <!-- Experience and education -->
-  <section class="section wrap" id="experience" aria-labelledby="experience-title">
-    <div class="section-head" data-reveal>
-      <div>
-        <p class="eyebrow">03 · Path</p>
-        <h2 id="experience-title">Experience and <em>education</em></h2>
+  <section class="section path" id="experience" aria-labelledby="experience-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="experience-title">Experience and education</h2>
       </div>
-    </div>
-    <div class="path">
       <ol class="timeline" data-timeline aria-label="Experience">
         {experience.map((role) => (
-          <li class:list={['t-item', !role.end && 'is-now']} data-reveal>
+          <li class:list={['t-item', !role.end && 'is-now']}>
             <p class="t-when">{dates(role.start, role.end)}</p>
-            <h3 class="t-title">{role.title}</h3>
-            <p class="t-org">{role.org}</p>
+            <div class="t-main">
+              <h3 class="t-title">{role.title}</h3>
+              <p class="t-org">{role.org}</p>
+            </div>
             <p class="t-text">{role.summary}</p>
           </li>
         ))}
       </ol>
 
-      <div>
-        <div class="panel" id="education" data-reveal>
-          <h3 class="label">Education</h3>
+      <div class="ledgers">
+        <div class="panel" id="education">
+          <h3 class="panel-title">Education</h3>
           {education.map((degree) => (
             <div class="edu">
-              <p class="edu-title">
-                {degree.degree}
-                {!degree.end && <span class="chip chip--accent">In progress</span>}
-              </p>
-              <p class="edu-meta">{degree.school}</p>
-              <p class="edu-when">{dates(degree.start, degree.end)}</p>
+              <p class="edu-title">{degree.degree}</p>
+              <p class="edu-meta">{degree.school}, {dates(degree.start, degree.end)}{!degree.end && ', in progress'}</p>
               {degree.notes && <ul class="edu-notes">{degree.notes.map((note) => <li>{note}</li>)}</ul>}
             </div>
           ))}
         </div>
-        <div class="panel" id="skills" data-reveal>
-          <h3 class="label">Tools I use</h3>
-          <dl>
+        <div class="panel" id="skills">
+          <h3 class="panel-title">Tools I use</h3>
+          <dl class="tools">
             {tools.map((group) => (
               <div class="toolgroup">
-                <dt class="label">{group.group}</dt>
-                <dd>{group.items.split(', ').map((name) => <span class="tool">{name}</span>)}</dd>
+                <dt>{group.group}</dt>
+                <dd>{group.items}</dd>
               </div>
             ))}
           </dl>
@@ -205,19 +194,20 @@ const pad = (n: number) => String(n).padStart(2, '0');
   </section>
 
   <!-- Contact -->
-  <section class="section wrap" id="contact" aria-labelledby="contact-title">
-    <div class="contact" data-reveal>
-      <p class="eyebrow">04 · Contact</p>
-      <h2 class="contact-title" id="contact-title">Have a role or a project in mind? <em>Say hello.</em></h2>
-      <a class="contact-mail" href={`mailto:${profile.email}`}><span class="u">{profile.email}</span></a>
-      <div class="actions">
-        <a class="btn btn--primary" href={`mailto:${profile.email}`}><Icon name="mail" />Send an email</a>
-        <button class="btn" type="button" data-copy={profile.email} hidden><Icon name="copy" />Copy address</button>
-        {profile.resume && <a class="btn" href={profile.resume}><Icon name="file" />Résumé</a>}
-        <a class="btn" href={profile.linkedin}>LinkedIn <Icon name="external" class="nudge" /></a>
-        <a class="btn" href={profile.github}>GitHub <Icon name="external" class="nudge" /></a>
+  <section class="section band" id="contact" aria-labelledby="contact-title">
+    <div class="container contact">
+      <h2 class="contact-title" id="contact-title">Have a role or a project in mind? Say hello.</h2>
+      <div class="contact-side">
+        <a class="contact-mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+        <div class="actions">
+          <a class="btn btn--primary" href={`mailto:${profile.email}`}>Send an email</a>
+          <button class="btn" type="button" data-copy={profile.email} hidden>Copy address</button>
+          {profile.resume && <a class="btn" href={profile.resume}>Résumé</a>}
+          <a class="btn" href={profile.linkedin}>LinkedIn</a>
+          <a class="btn" href={profile.github}>GitHub</a>
+        </div>
+        <p class="copy-status" data-copy-status role="status"></p>
       </div>
-      <p class="copy-status" data-copy-status role="status"></p>
     </div>
   </section>
 </Layout>

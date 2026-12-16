@@ -60,7 +60,7 @@ const city = profile.location.split(',')[0];
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
     {isHome && <script type="application/ld+json" set:html={JSON.stringify(website)} />}
     <!-- Pick the theme before the page paints, so it never flashes the wrong colours.
-         Also marks the page as script-enabled, and shows everything if the main script never starts. -->
+         Also marks the page as script-enabled. -->
     <script is:inline>
       {
         let saved;
@@ -68,34 +68,22 @@ const city = profile.location.split(',')[0];
         document.documentElement.dataset.theme =
           saved === 'light' || saved === 'dark' ? saved : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         document.documentElement.classList.add('js');
-        setTimeout(function () {
-          if (!window.__siteReady) document.documentElement.classList.add('no-reveal');
-        }, 3000);
       }
     </script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <div class="ambient" aria-hidden="true">
-      <div class="dots"></div>
-      <div class="lamp"></div>
-    </div>
-    <div class="progress" aria-hidden="true"></div>
-
     <header class="site-header">
-      <div class="bar">
-        <a class="brand" href="/" aria-label={`${profile.name}, home`}>
-          <Icon name="brand" class="brand-mark" />
-          <span class="brand-name">{profile.name}</span>
-        </a>
+      <div class="container bar">
+        <a class="brand" href="/" aria-label={`${profile.name}, home`}>{profile.name}</a>
         <nav class="site-nav" aria-label="Primary">
           <a href="/#projects">Work</a>
           <a class="nav-optional" href="/#approach">Approach</a>
-          <a href="/#experience">Experience</a>
+          <a class="nav-optional" href="/#experience">Experience</a>
           <a href="/#contact">Contact</a>
           {profile.resume && <a class="nav-optional" href={profile.resume}>Résumé</a>}
-          <a class="btn btn--primary btn--sm nav-cta" href={`mailto:${profile.email}`}>Email me</a>
+          <a class="btn btn--sm nav-cta" href={`mailto:${profile.email}`}>Email me</a>
           <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch between light and dark theme">
             <Icon name="moon" class="icon-moon" />
             <Icon name="sun" class="icon-sun" />
@@ -108,14 +96,14 @@ const city = profile.location.split(',')[0];
       <slot />
     </main>
 
-    <footer class="site-footer">
-      <div class="wrap">
-        <p>© {new Date().getFullYear()} {profile.name}</p>
+    <footer class="site-footer proof">
+      <div class="container footer-row">
+        <p class="footer-name">© {new Date().getFullYear()} {profile.name}</p>
         <span class="clock" data-clock data-tz={profile.timezone} data-city={city} hidden></span>
         <p class="footer-links">
           <a href={profile.linkedin}>LinkedIn</a>
           <a href={profile.github}>GitHub</a>
-          <a href="#top">Back to top ↑</a>
+          <a href="#top">Back to top</a>
         </p>
       </div>
     </footer>
@@ -132,3 +120,11 @@ const city = profile.location.split(',')[0];
     </script>
   </body>
 </html>
+
+<style is:global>
+  /* Also in system/base.css. Kept here so the rule travels with the page shell. */
+  html,
+  body {
+    overflow-x: clip;
+  }
+</style>
